@@ -1,0 +1,245 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+header h1 {
+  font-size: 1.4rem;
+}
+
+#level-indicator {
+  font-size: 1rem;
+  color: #aaa;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: #16213e;
+}
+
+#new-game-btn {
+  padding: 0.4rem 1rem;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #16213e;
+  color: #eee;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#new-game-btn:hover {
+  background: #0f3460;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  width: 100%;
+  overflow: auto;
+}
+
+/* Groups container — inverted pyramid: 2 on top, 1 on bottom */
+#groups-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.groups-top-row {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+}
+
+.groups-bottom-row {
+  display: flex;
+  justify-content: center;
+}
+
+.group-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.group-label {
+  font-size: 0.9rem;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.honeycomb-group {
+  position: relative;
+}
+
+/* Hexagonal tile */
+.hex-tile {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #eee;
+  user-select: none;
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.hex-tile:hover {
+  filter: brightness(1.3);
+}
+
+/* Tile type colors */
+.tile-hiragana {
+  background: #2563eb;
+}
+
+.tile-katakana {
+  background: #16a34a;
+}
+
+.tile-romaji {
+  background: #ea580c;
+}
+
+/* Selected state */
+.hex-tile.selected {
+  filter: brightness(1.5);
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+/* Matched state — cleared from board */
+.hex-tile.matched {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Shake animation for incorrect match */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.hex-tile.shake {
+  animation: shake 0.3s ease;
+  filter: brightness(1.8);
+}
+
+/* Completion/no-moves overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  background: #16213e;
+  border: 2px solid #333;
+  border-radius: 12px;
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+.overlay-content h2 {
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.overlay-content p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+#play-again-btn,
+#no-moves-new-game-btn {
+  padding: 0.6rem 2rem;
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #e94560;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#play-again-btn:hover,
+#no-moves-new-game-btn:hover {
+  background: #c73652;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .groups-top-row {
+    gap: 1rem;
+  }
+
+  #groups-container {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .groups-top-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hex-tile {
+    width: 48px;
+    height: 48px;
+    font-size: 0.9rem;
+  }
+
+  header {
+    gap: 0.5rem;
+  }
+
+  #level-indicator {
+    font-size: 0.85rem;
+  }
+}

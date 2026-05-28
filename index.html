@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kana Matching Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Kana Matching Game</h1>
+    <div id="level-indicator">Level 1 — Structure Size: 3</div>
+    <button id="new-game-btn">New Game</button>
+  </header>
+
+  <main>
+    <div id="groups-container">
+      <div class="groups-top-row">
+        <div class="group-wrapper">
+          <div class="honeycomb-group" id="group-hiragana"></div>
+        </div>
+        <div class="group-wrapper">
+          <div class="honeycomb-group" id="group-katakana"></div>
+        </div>
+      </div>
+      <div class="groups-bottom-row">
+        <div class="group-wrapper">
+          <div class="honeycomb-group" id="group-romaji"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="no-moves-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>No Valid Moves</h2>
+      <p>Not enough tiles to form a valid structure.</p>
+      <button id="no-moves-new-game-btn">New Game</button>
+    </div>
+  </div>
+
+  <div id="completion-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Congratulations!</h2>
+      <p id="stats-text"></p>
+      <button id="play-again-btn">Play Again</button>
+    </div>
+  </div>
+
+  <script src="js/kana-data.js"></script>
+  <script src="js/game-state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
